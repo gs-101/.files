@@ -19,6 +19,7 @@
       gitu
       inkscape
       monero-cli
+      llm-agents.agent-browser
       llm-agents.semble
       llm-agents.pdfvision
       tor-browser
