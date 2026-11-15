@@ -78,8 +78,106 @@
           ++ nixpkgs.lib.optional (user != null) ./nixpkgs/${user}/${system}.nix
           ++ modules;
         };
+      osDevices = builtins.attrNames (builtins.removeAttrs self.nixosConfigurations [ "iso" ]);
+      homeTargets = builtins.filter (nixpkgs.lib.hasInfix "@") (
+        builtins.attrNames self.homeConfigurations
+      );
     in
     {
+      apps = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          mkSwitchApp =
+            {
+              name,
+              text,
+            }:
+            {
+              type = "app";
+              program = nixpkgs.lib.getExe (
+                pkgs.writeShellApplication {
+                  inherit name text;
+                  runtimeInputs = with pkgs; [
+                    coreutils
+                    nh
+                    openssh
+                  ];
+                }
+              );
+            };
+        in
+        {
+          home-switch = mkSwitchApp {
+            name = "home-switch";
+            text = ''
+              current_host="$(uname -n)"
+              tmpdir="$(mktemp -d)"
+              trap 'rm -rf "$tmpdir"' EXIT
+              failed=()
+
+              switch_remote_home() {
+                local target="$1"
+                local host="$2"
+                shift 2
+
+                local outlink="$tmpdir/$host"
+                nh home build "${self}" -c "$target" -o "$outlink" "$@" || return 1
+                if [ -e "$outlink" ]; then
+                  local outpath
+                  outpath="$(readlink -f "$outlink")"
+                  nix copy --to "ssh://$target" "$outpath" "${pkgs.nh}" || return 1
+                  ssh -t "$target" "${pkgs.nh}/bin/nh" home switch "$outpath" "$@" || return 1
+                fi
+              }
+
+              for target in ${nixpkgs.lib.escapeShellArgs homeTargets}; do
+                host="''${target#*@}"
+                echo "==> Switching home on $target"
+                if [ "$current_host" = "$host" ]; then
+                  if ! nh home switch "${self}" -c "$target" "$@"; then
+                    failed+=("$target")
+                  fi
+                else
+                  if ! switch_remote_home "$target" "$host" "$@"; then
+                    failed+=("$target")
+                  fi
+                fi
+              done
+
+              if [ "''${#failed[@]}" -gt 0 ]; then
+                echo "Failed home switches: ''${failed[*]}" >&2
+                exit 1
+              fi
+            '';
+          };
+          os-switch = mkSwitchApp {
+            name = "os-switch";
+            text = ''
+              current_host="$(uname -n)"
+              failed=()
+
+              for host in ${nixpkgs.lib.escapeShellArgs osDevices}; do
+                echo "==> Switching OS on $host"
+                if [ "$current_host" = "$host" ]; then
+                  if ! nh os switch "${self}" -H "$host" "$@"; then
+                    failed+=("$host")
+                  fi
+                else
+                  if ! nh os switch "${self}" -H "$host" --target-host "$host" "$@"; then
+                    failed+=("$host")
+                  fi
+                fi
+              done
+
+              if [ "''${#failed[@]}" -gt 0 ]; then
+                echo "Failed OS switches: ''${failed[*]}" >&2
+                exit 1
+              fi
+            '';
+          };
+        }
+      );
       devShells = forAllSystems (
         system:
         let
