@@ -1,6 +1,7 @@
 {
   services.atuin = {
     enable = true;
-    openRegistration = true;
+    # Set to 'true' temporarily to create the sole user.
+    openRegistration = false;
   };
 }
