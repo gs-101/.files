@@ -122,7 +122,7 @@
                 shift 2
 
                 local outlink="$tmpdir/$host"
-                nh home build "${self}" -c "$target" -o "$outlink" "$@" || return 1
+                nh home build . -c "$target" -o "$outlink" "$@" || return 1
                 if [ -e "$outlink" ]; then
                   local outpath
                   outpath="$(readlink -f "$outlink")"
@@ -135,7 +135,7 @@
                 host="''${target#*@}"
                 echo "==> Switching home on $target"
                 if [ "$current_host" = "$host" ]; then
-                  if ! nh home switch "${self}" -c "$target" "$@"; then
+                  if ! nh home switch . -c "$target" "$@"; then
                     failed+=("$target")
                   fi
                 else
@@ -160,11 +160,11 @@
               for host in ${nixpkgs.lib.escapeShellArgs osDevices}; do
                 echo "==> Switching OS on $host"
                 if [ "$current_host" = "$host" ]; then
-                  if ! nh os switch "${self}" -H "$host" "$@"; then
+                  if ! nh os switch . -H "$host" "$@"; then
                     failed+=("$host")
                   fi
                 else
-                  if ! nh os switch "${self}" -H "$host" --target-host "$host" "$@"; then
+                  if ! nh os switch . -H "$host" --target-host "$host" "$@"; then
                     failed+=("$host")
                   fi
                 fi
