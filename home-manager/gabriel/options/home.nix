@@ -13,7 +13,6 @@
     };
     homeDirectory = "/home/gabriel";
     packages = with pkgs; [
-      act
       cryptsetup
       gimp
       gitu
@@ -23,6 +22,7 @@
       llm-agents.semble
       llm-agents.pdfvision
       tor-browser
+      wrkflw
       zotero
     ];
     sessionVariables = {

@@ -8,6 +8,7 @@
     ./options/services/tailscale.nix
     ./options/sops.nix
     ./options/users.nix
+    ./options/virtualisation.nix
   ];
   environment.defaultPackages = [ ];
   programs = {
@@ -16,5 +17,4 @@
     nix-ld.enable = true;
   };
   security.rtkit.enable = true;
-  virtualisation.docker.enable = true;
 }

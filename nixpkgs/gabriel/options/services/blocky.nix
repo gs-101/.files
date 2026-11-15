@@ -25,7 +25,10 @@
         };
         customDNS.mapping."gs-101.dev" = "100.75.42.86";
         ports = {
-          dns = 53;
+          dns = [
+            "127.0.0.1:53"
+            "100.75.42.86:53"
+          ];
           http = 4000;
         };
         upstreams = {

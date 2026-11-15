@@ -13,5 +13,9 @@
     package = pkgs.forgejo-runner;
   };
   sops.secrets.gitea_actions_runner = { };
-  virtualisation.docker.enable = true;
+  virtualisation.podman = {
+    enable = true;
+    dockerSocket.enable = true;
+    defaultNetwork.settings.dns_enabled = true;
+  };
 }
