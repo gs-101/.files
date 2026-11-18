@@ -198,7 +198,7 @@
           modules = [
             nix-index-database.homeModules.default
             noctalia.homeModules.default
-            nvf.homeManagerModules.default
+            nvf.homeModules.default
             sops-nix.homeModules.default
           ];
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
@@ -209,7 +209,7 @@
           modules = [
             nix-index-database.homeModules.default
             noctalia.homeModules.default
-            nvf.homeManagerModules.default
+            nvf.homeModules.default
             sops-nix.homeModules.default
             umbriel.homeModules.default
           ];
@@ -221,7 +221,7 @@
           modules = [
             nix-index-database.homeModules.default
             noctalia.homeModules.default
-            nvf.homeManagerModules.default
+            nvf.homeModules.default
             sops-nix.homeModules.default
             umbriel.homeModules.default
           ];

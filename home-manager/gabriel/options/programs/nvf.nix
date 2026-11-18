@@ -4,7 +4,44 @@
   ...
 }:
 let
-  inherit (lib.generators) mkLuaInline;
+  inherit (lib.generators) mkLuaInline toLua;
+
+  mkTextobjectSelect = key: query: desc: {
+    inherit key desc;
+    mode = [
+      "o"
+      "x"
+    ];
+    action = mkLuaInline ''
+      function()
+        require("nvim-treesitter-textobjects.select").select_textobject(${toLua { } query}, "textobjects")
+      end
+    '';
+  };
+
+  mkTextobjectMove = key: fn: query: desc: {
+    inherit key desc;
+    mode = [
+      "n"
+      "o"
+      "x"
+    ];
+    action = mkLuaInline ''
+      function()
+        require("nvim-treesitter-textobjects.move").${fn}(${toLua { } query}, "textobjects")
+      end
+    '';
+  };
+
+  mkTextobjectSwap = key: fn: query: desc: {
+    inherit key desc;
+    mode = "n";
+    action = mkLuaInline ''
+      function()
+        require("nvim-treesitter-textobjects.swap").${fn}(${toLua { } query})
+      end
+    '';
+  };
 in
 {
   home.sessionVariables = {
@@ -312,6 +349,57 @@ in
               action = "<cmd>lua Snacks.words.jump(-vim.v.count1)<CR>";
               desc = "Prev Reference [Snacks]";
             }
+            # Treesitter textobjects (select)
+            (mkTextobjectSelect "af" "@function.outer" "Select outer function [Textobjects]")
+            (mkTextobjectSelect "if" "@function.inner" "Select inner function [Textobjects]")
+            (mkTextobjectSelect "ac" "@class.outer" "Select outer class [Textobjects]")
+            (mkTextobjectSelect "ic" "@class.inner" "Select inner class [Textobjects]")
+            (mkTextobjectSelect "aa" "@parameter.outer" "Select outer parameter [Textobjects]")
+            (mkTextobjectSelect "ia" "@parameter.inner" "Select inner parameter [Textobjects]")
+            (mkTextobjectSelect "ai" "@conditional.outer" "Select outer conditional [Textobjects]")
+            (mkTextobjectSelect "ii" "@conditional.inner" "Select inner conditional [Textobjects]")
+            (mkTextobjectSelect "al" "@loop.outer" "Select outer loop [Textobjects]")
+            (mkTextobjectSelect "il" "@loop.inner" "Select inner loop [Textobjects]")
+            (mkTextobjectSelect "ao" "@block.outer" "Select outer block [Textobjects]")
+            (mkTextobjectSelect "io" "@block.inner" "Select inner block [Textobjects]")
+            (mkTextobjectSelect "aF" "@call.outer" "Select outer call [Textobjects]")
+            (mkTextobjectSelect "iF" "@call.inner" "Select inner call [Textobjects]")
+            (mkTextobjectSelect "ar" "@return.outer" "Select outer return [Textobjects]")
+            (mkTextobjectSelect "ir" "@return.inner" "Select inner return [Textobjects]")
+            (mkTextobjectSelect "a=" "@assignment.outer" "Select outer assignment [Textobjects]")
+            (mkTextobjectSelect "i=" "@assignment.inner" "Select inner assignment [Textobjects]")
+            (mkTextobjectSelect "a/" "@comment.outer" "Select outer comment [Textobjects]")
+            (mkTextobjectSelect "i/" "@comment.inner" "Select inner comment [Textobjects]")
+            # Treesitter textobjects (move)
+            (mkTextobjectMove "]f" "goto_next_start" "@function.outer" "Next function start [Textobjects]")
+            (mkTextobjectMove "[f" "goto_previous_start" "@function.outer" "Prev function start [Textobjects]")
+            (mkTextobjectMove "]F" "goto_next_end" "@function.outer" "Next function end [Textobjects]")
+            (mkTextobjectMove "[F" "goto_previous_end" "@function.outer" "Prev function end [Textobjects]")
+            (mkTextobjectMove "]k" "goto_next_start" "@class.outer" "Next class start [Textobjects]")
+            (mkTextobjectMove "[k" "goto_previous_start" "@class.outer" "Prev class start [Textobjects]")
+            (mkTextobjectMove "]K" "goto_next_end" "@class.outer" "Next class end [Textobjects]")
+            (mkTextobjectMove "[K" "goto_previous_end" "@class.outer" "Prev class end [Textobjects]")
+            (mkTextobjectMove "]o" "goto_next_start" "@loop.outer" "Next loop start [Textobjects]")
+            (mkTextobjectMove "[o" "goto_previous_start" "@loop.outer" "Prev loop start [Textobjects]")
+            (mkTextobjectMove "]O" "goto_next_end" "@loop.outer" "Next loop end [Textobjects]")
+            (mkTextobjectMove "[O" "goto_previous_end" "@loop.outer" "Prev loop end [Textobjects]")
+            (mkTextobjectMove "]i" "goto_next_start" "@conditional.outer"
+              "Next conditional start [Textobjects]"
+            )
+            (mkTextobjectMove "[i" "goto_previous_start" "@conditional.outer"
+              "Prev conditional start [Textobjects]"
+            )
+            (mkTextobjectMove "]I" "goto_next_end" "@conditional.outer" "Next conditional end [Textobjects]")
+            (mkTextobjectMove "[I" "goto_previous_end" "@conditional.outer"
+              "Prev conditional end [Textobjects]"
+            )
+            (mkTextobjectMove "]," "goto_next_start" "@parameter.inner" "Next parameter [Textobjects]")
+            (mkTextobjectMove "[," "goto_previous_start" "@parameter.inner" "Prev parameter [Textobjects]")
+            # Treesitter textobjects (swap)
+            (mkTextobjectSwap "<leader>a" "swap_next" "@parameter.inner" "Swap next parameter [Textobjects]")
+            (mkTextobjectSwap "<leader>A" "swap_previous" "@parameter.inner"
+              "Swap previous parameter [Textobjects]"
+            )
           ];
           languages = {
             enableDAP = true;
@@ -328,7 +416,7 @@ in
             css.enable = true;
             dart = {
               enable = true;
-              flutter-tools.enable = true;
+              extensions.flutter-tools.enable = true;
             };
             elixir.enable = true;
             fsharp.enable = true;
@@ -395,7 +483,24 @@ in
               kdl
               meson
             ];
-            textobjects.enable = true;
+            textobjects = {
+              enable = true;
+              setupOpts = {
+                select = {
+                  lookahead = true;
+                  selection_modes = mkLuaInline (
+                    toLua { } {
+                      "@parameter.outer" = "v";
+                      "@function.outer" = "V";
+                      "@class.outer" = "<c-v>";
+                    }
+                  );
+                };
+                move = {
+                  set_jumps = true;
+                };
+              };
+            };
           };
           ui.colorful-menu-nvim.enable = true;
           undoFile.enable = true;
