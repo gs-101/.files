@@ -93,7 +93,7 @@ in
               callback = mkLuaInline ''
                 function()
                   vim.opt_local.conceallevel = 2
-                  vim.fn.matchadd("Conceal", ":=", 10, -1, { conceal = "󰟓" })
+                  vim.fn.matchadd("Conceal", ":=", 10, -1, { conceal = "" })
                   vim.fn.matchadd("Conceal", "\\<go\\>", 10, -1, { conceal = "󰟓" })
                 end
               '';
