@@ -13,7 +13,6 @@
     ./options/services/gitea-actions-runner.nix
     ./options/services/miniflux.nix
     ./options/services/postgresql-backup.nix
-    ./options/services/redlib.nix
     ./options/services/zipline.nix
   ];
   boot.initrd.network = {
@@ -30,7 +29,6 @@
   services = {
     "4get".enable = true;
     any2nix.enable = true;
-    redlib.enable = true;
     pulseaudio.enable = false;
     restic.backups.google-drive.pruneOpts = [
       "--keep-daily 7"
