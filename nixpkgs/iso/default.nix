@@ -7,5 +7,5 @@
     pkgs.disko
   ];
   isoImage.forceTextMode = true;
-  nixpkgs.hostPlatform = "iso";
+  nixpkgs.hostPlatform = "x86_64-linux";
 }
