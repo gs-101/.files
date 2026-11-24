@@ -91,6 +91,10 @@ lib.mkMerge [
             listenAddr = config.services.miniflux.config.LISTEN_ADDR;
           })
           (reverseProxy {
+            service = "silverbullet";
+            listenAddr = "${config.services.silverbullet.listenAddress}:${toString config.services.silverbullet.listenPort}";
+          })
+          (reverseProxy {
             service = "syncthing";
             listenAddr = config.services.syncthing.guiAddress;
             extraDirectives = ''

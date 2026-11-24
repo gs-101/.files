@@ -35,6 +35,7 @@
       "--keep-weekly 5"
       "--keep-monthly 6"
     ];
+    silverbullet.enable = true;
     syncthing.enable = true;
   };
   systemd.network.networks."10-lan" = {
