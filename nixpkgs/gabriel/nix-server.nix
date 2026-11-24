@@ -11,8 +11,10 @@
     ./options/services/cloudflared.nix
     ./options/services/forgejo.nix
     ./options/services/gitea-actions-runner.nix
+    ./options/services/grimmory.nix
     ./options/services/karakeep.nix
     ./options/services/miniflux.nix
+    ./options/services/mysql-backup.nix
     ./options/services/postgresql-backup.nix
     ./options/services/zipline.nix
   ];

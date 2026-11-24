@@ -87,6 +87,10 @@ lib.mkMerge [
             port = config.services.forgejo.settings.server.HTTP_PORT;
           })
           (reverseProxy {
+            service = "grimmory";
+            port = config.services.grimmory.port;
+          })
+          (reverseProxy {
             service = "karakeep";
             port = config.services.karakeep.extraEnvironment.PORT;
           })

@@ -5,8 +5,13 @@
       enable = true;
       backupAll = true;
     };
-    restic.backups.google-drive.paths = [
-      config.services.postgresqlBackup.location
-    ];
+    restic.backups.google-drive = {
+      exclude = [
+        "/var/lib/postgresql"
+      ];
+      paths = [
+        config.services.postgresqlBackup.location
+      ];
+    };
   };
 }

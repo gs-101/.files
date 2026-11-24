@@ -258,6 +258,7 @@
         nix-server = makeSystem {
           system = "nix-server";
           modules = [
+            "${nixos-unstable}/nixos/modules/services/web-apps/grimmory.nix"
             disko.nixosModules.disko
             sops-nix.nixosModules.sops
           ];
@@ -267,6 +268,7 @@
       };
       overlays.default = finalAttrs: previousAttrs: {
         gopass-pass = finalAttrs.callPackage ./packages/gopass-pass { };
+        grimmory = inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.grimmory;
         librewolf = inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.librewolf;
         tor-browser =
           inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.tor-browser;
