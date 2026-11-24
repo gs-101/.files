@@ -268,7 +268,16 @@
       };
       overlays.default = finalAttrs: previousAttrs: {
         gopass-pass = finalAttrs.callPackage ./packages/gopass-pass { };
-        grimmory = inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.grimmory;
+        # Work around stale frontend pnpmDeps hash in nixos-unstable (fixed upstream in nixpkgs#592403).
+        grimmory =
+          inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.grimmory.overrideAttrs
+            (prev: {
+              frontend = prev.frontend.overrideAttrs (frontendPrev: {
+                pnpmDeps = frontendPrev.pnpmDeps.override {
+                  hash = "sha256-a8uiK/tkzPUPHycjVZ6UVAozfBGDz5o2ipYpG3TmR1o=";
+                };
+              });
+            });
         librewolf = inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.librewolf;
         tor-browser =
           inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.tor-browser;
