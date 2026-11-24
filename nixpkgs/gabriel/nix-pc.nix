@@ -6,7 +6,6 @@
   imports = [
     ./default.nix
     ./options/networking.nix
-    ./options/hardware/graphics.nix
     ./options/services/btrbk.nix
     ./options/services/pipewire.nix
     ./options/services/xserver.nix
