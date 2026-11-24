@@ -87,6 +87,10 @@ lib.mkMerge [
             port = config.services.forgejo.settings.server.HTTP_PORT;
           })
           (reverseProxy {
+            service = "karakeep";
+            port = config.services.karakeep.extraEnvironment.PORT;
+          })
+          (reverseProxy {
             service = "miniflux";
             listenAddr = config.services.miniflux.config.LISTEN_ADDR;
           })
