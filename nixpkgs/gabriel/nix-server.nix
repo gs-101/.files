@@ -17,6 +17,7 @@
     ./options/services/miniflux.nix
     ./options/services/mysql-backup.nix
     ./options/services/postgresql-backup.nix
+    ./options/services/vaultwarden.nix
     ./options/services/zipline.nix
   ];
   boot.initrd.network = {

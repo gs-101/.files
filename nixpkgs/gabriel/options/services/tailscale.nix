@@ -115,6 +115,10 @@ lib.mkMerge [
               }'';
           })
           (reverseProxy {
+            service = "vaultwarden";
+            port = config.services.vaultwarden.config.ROCKET_PORT;
+          })
+          (reverseProxy {
             service = "zipline";
             port = config.services.zipline.settings.CORE_PORT;
           })
@@ -129,6 +133,7 @@ lib.mkMerge [
         enable = true;
         permitCertUid = config.services.caddy.user;
       };
+      vaultwarden.domain = "vaultwarden.${domain}";
       zipline.settings = {
         CORE_DEFAULT_DOMAIN = "zipline.${domain}";
         CORE_RETURN_HTTPS_URLS = "true";
