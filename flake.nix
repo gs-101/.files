@@ -12,10 +12,6 @@
     noctalia.url = "github:noctalia-dev/noctalia";
     nur.url = "github:nix-community/NUR";
     nvf.url = "github:gs-101/nvf/no-pkgs";
-    obsidian-extensions = {
-      url = "github:karaolidis/nix-obsidian-extensions";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     sops-nix.url = "github:mic92/sops-nix";
     umbriel.url = "github:noctalia-dev/umbriel";
   };
@@ -32,7 +28,6 @@
       nixpkgs,
       noctalia,
       nvf,
-      obsidian-extensions,
       self,
       sops-nix,
       umbriel,
@@ -78,7 +73,7 @@
           ++ nixpkgs.lib.optional (user != null) ./nixpkgs/${user}/${system}.nix
           ++ modules;
         };
-      osDevices = builtins.attrNames (builtins.removeAttrs self.nixosConfigurations [ "iso" ]);
+      osDevices = builtins.attrNames (removeAttrs self.nixosConfigurations [ "iso" ]);
       homeTargets = builtins.filter (nixpkgs.lib.hasInfix "@") (
         builtins.attrNames self.homeConfigurations
       );
