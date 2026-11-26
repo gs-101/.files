@@ -91,10 +91,6 @@ lib.mkMerge [
             port = config.services.grimmory.port;
           })
           (reverseProxy {
-            service = "jellyfin";
-            port = 8096;
-          })
-          (reverseProxy {
             service = "karakeep";
             port = config.services.karakeep.extraEnvironment.PORT;
           })

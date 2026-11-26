@@ -11,7 +11,6 @@
     ./options/virtualisation.nix
   ];
   environment.defaultPackages = [ ];
-  hardware.graphics.enable = true;
   programs = {
     dconf.enable = true;
     nano.enable = false;

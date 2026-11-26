@@ -1,4 +1,3 @@
-{ pkgs, ... }:
 {
   imports = [
     ./default.nix
@@ -30,38 +29,10 @@
       hostKeys = [ "/etc/ssh/ssh_initrd_ed25519_key" ];
     };
   };
-  hardware.graphics.extraPackages = with pkgs; [
-    intel-media-driver
-    intel-compute-runtime-legacy1
-  ];
   networking.useNetworkd = true;
   services = {
     "4get".enable = true;
     any2nix.enable = true;
-    jellyfin = {
-      enable = true;
-      forceEncodingConfig = true;
-      hardwareAcceleration = {
-        enable = true;
-        type = "vaapi";
-        device = "/dev/dri/renderD128";
-      };
-      transcoding = {
-        enableHardwareEncoding = true;
-        hardwareDecodingCodecs = {
-          h264 = true;
-          hevc = true;
-          hevc10bit = true;
-          mpeg2 = true;
-          vc1 = true;
-          vp8 = true;
-          vp9 = true;
-        };
-        hardwareEncodingCodecs = {
-          hevc = true;
-        };
-      };
-    };
     pulseaudio.enable = false;
     restic.backups.google-drive.pruneOpts = [
       "--keep-daily 7"
@@ -71,16 +42,9 @@
     silverbullet.enable = true;
     syncthing.enable = true;
   };
-  systemd = {
-    network.networks."10-lan" = {
-      matchConfig.Name = "en* eth*";
-      networkConfig.DHCP = "yes";
-    };
-    services.jellyfin.environment.LIBVA_DRIVER_NAME = "iHD";
+  systemd.network.networks."10-lan" = {
+    matchConfig.Name = "en* eth*";
+    networkConfig.DHCP = "yes";
   };
   time.timeZone = "America/Sao_Paulo";
-  users.users.jellyfin.extraGroups = [
-    "render"
-    "video"
-  ];
 }
