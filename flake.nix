@@ -274,6 +274,8 @@
               });
             });
         librewolf = inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.librewolf;
+        silverbullet =
+          inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.silverbullet;
         tor-browser =
           inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.tor-browser;
         zotero = inputs.nixpkgs-zotero.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.zotero;

@@ -16,6 +16,7 @@
     ./options/services/miniflux.nix
     ./options/services/mysql-backup.nix
     ./options/services/postgresql-backup.nix
+    ./options/services/silverbullet.nix
     ./options/services/vaultwarden.nix
     ./options/services/zipline.nix
   ];
@@ -39,7 +40,6 @@
       "--keep-weekly 5"
       "--keep-monthly 6"
     ];
-    silverbullet.enable = true;
     syncthing.enable = true;
   };
   systemd.network.networks."10-lan" = {
