@@ -34,6 +34,7 @@
   services = {
     "4get".enable = true;
     any2nix.enable = true;
+    flaresolverr.enable = true;
     pulseaudio.enable = false;
     restic.backups.google-drive.pruneOpts = [
       "--keep-daily 7"
