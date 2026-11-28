@@ -6,7 +6,7 @@
     extraEnvironment = {
       PORT = "1234";
       # Enable registration for the first user, then disable it.
-      DISABLE_SIGNUPS = "false";
+      DISABLE_SIGNUPS = "true";
       DISABLE_NEW_RELEASE_CHECK = "true";
       OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
       INFERENCE_TEXT_MODEL = "gemini-3.5-flash-lite";
