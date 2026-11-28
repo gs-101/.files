@@ -99,6 +99,10 @@ lib.mkMerge [
             listenAddr = config.services.miniflux.config.LISTEN_ADDR;
           })
           (reverseProxy {
+            service = "shelfmark";
+            listenAddr = "${config.services.shelfmark.environment.FLASK_HOST}:${config.services.shelfmark.environment.FLASK_PORT}";
+          })
+          (reverseProxy {
             service = "silverbullet";
             listenAddr = "${config.services.silverbullet.listenAddress}:${toString config.services.silverbullet.listenPort}";
           })
