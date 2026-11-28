@@ -103,14 +103,6 @@ lib.mkMerge [
             listenAddr = "${config.services.silverbullet.listenAddress}:${toString config.services.silverbullet.listenPort}";
           })
           (reverseProxy {
-            service = "syncthing";
-            listenAddr = config.services.syncthing.guiAddress;
-            extraDirectives = ''
-              {
-                header_up Host localhost
-              }'';
-          })
-          (reverseProxy {
             service = "vaultwarden";
             port = config.services.vaultwarden.config.ROCKET_PORT;
           })

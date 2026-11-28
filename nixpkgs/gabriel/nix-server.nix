@@ -40,7 +40,7 @@
       "--keep-weekly 5"
       "--keep-monthly 6"
     ];
-    syncthing.enable = true;
+    silverbullet.enable = true;
   };
   systemd.network.networks."10-lan" = {
     matchConfig.Name = "en* eth*";
