@@ -10,7 +10,7 @@
     ./options/services/btrbk.nix
     ./options/services/cloudflared.nix
     ./options/services/forgejo.nix
-    ./options/services/gitea-actions-runner.nix
+    ./options/services/forgejo-runner.nix
     ./options/services/grimmory.nix
     ./options/services/karakeep.nix
     ./options/services/miniflux.nix
