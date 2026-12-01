@@ -5,8 +5,7 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     nix-index-database.url = "github:nix-community/nix-index-database";
-    nixos.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-zotero.url = "github:NixOS/nixpkgs/8d5d270900d3fc75655ea2d9d248b234f6631439";
+    nixos.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixos-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs.url = "github:NixOS/nixpkgs/master";
     noctalia.url = "github:noctalia-dev/noctalia";
@@ -24,7 +23,6 @@
       nix-index-database,
       nixos,
       nixos-unstable,
-      nixpkgs-zotero,
       nixpkgs,
       noctalia,
       nvf,
@@ -253,7 +251,6 @@
         nix-server = makeSystem {
           system = "nix-server";
           modules = [
-            "${nixos-unstable}/nixos/modules/services/web-apps/grimmory.nix"
             disko.nixosModules.disko
             sops-nix.nixosModules.sops
           ];
@@ -261,24 +258,21 @@
           user = "gabriel";
         };
       };
-      overlays.default = finalAttrs: previousAttrs: {
-        gopass-pass = finalAttrs.callPackage ./packages/gopass-pass { };
-        # Work around stale frontend pnpmDeps hash in nixos-unstable (fixed upstream in nixpkgs#592403).
-        grimmory =
-          inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.grimmory.overrideAttrs
-            (prev: {
-              frontend = prev.frontend.overrideAttrs (frontendPrev: {
-                pnpmDeps = frontendPrev.pnpmDeps.override {
-                  hash = "sha256-a8uiK/tkzPUPHycjVZ6UVAozfBGDz5o2ipYpG3TmR1o=";
-                };
-              });
-            });
-        librewolf = inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.librewolf;
-        silverbullet =
-          inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.silverbullet;
-        tor-browser =
-          inputs.nixos-unstable.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.tor-browser;
-        zotero = inputs.nixpkgs-zotero.legacyPackages.${finalAttrs.stdenv.hostPlatform.system}.zotero;
-      };
+      overlays.default =
+        finalAttrs: previousAttrs:
+        let
+          unstablePkgs = import inputs.nixos-unstable {
+            inherit (finalAttrs) config;
+            system = finalAttrs.stdenv.hostPlatform.system;
+          };
+        in
+        {
+          gopass-pass = finalAttrs.callPackage ./packages/gopass-pass { };
+          inherit (unstablePkgs)
+            librewolf
+            tor-browser
+            zotero
+            ;
+        };
     };
 }
