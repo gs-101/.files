@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./noctalia.nix
@@ -7,7 +12,10 @@
     enable = true;
     settings = {
       general = {
-        autostart = [ "noctalia" ];
+        autostart = [
+          "noctalia"
+        ]
+        ++ lib.optional config.programs.rbw.enable "rbw-agent";
         xwayland = true;
       };
       include.optional.files = [ "~/.config/umbriel/noctalia.toml" ];
@@ -90,7 +98,7 @@
         "Mod+Shift+6" = "window-move-to-workspace 6";
         "Mod+Shift+7" = "window-move-to-workspace 7";
         "Mod+Shift+8" = "window-move-to-workspace 8";
-        "Mod+Shift+9" = "window-move-to-workspace 9"; 
+        "Mod+Shift+9" = "window-move-to-workspace 9";
         "Mod+Shift+Down" = "window-move-down";
         "Mod+Shift+Escape" = {
           allow_when_inhibited = true;

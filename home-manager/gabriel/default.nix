@@ -20,6 +20,7 @@
     ./options/programs/gopass.nix
     ./options/programs/notmuch.nix
     ./options/programs/nvf.nix
+    ./options/programs/rbw.nix
     ./options/programs/ripgrep.nix
     ./options/programs/ssh.nix
     ./options/programs/starship.nix
