@@ -18,13 +18,14 @@ let
     export SSH_AUTH_SOCK="${rbwSocket}"
     exec ${lib.getExe' pkgs.openssh "ssh-keygen"} "$@"
   '';
-  mkGitHubIdentity =
+  mkIdentity =
     {
       account,
       email,
       name,
     }:
-    let
+    {
+      condition = "gitdir:~/Projects/${account}/";
       contents = {
         core.sshCommand = sshCommandFor account;
         user = {
@@ -32,17 +33,7 @@ let
           signingKey = "key::${sshKeys.${account}}";
         };
       };
-    in
-    map
-      (pattern: {
-        condition = "hasconfig:remote.*.url:${pattern}";
-        inherit contents;
-      })
-      [
-        "git@github.com:${account}/**"
-        "ssh://git@github.com/${account}/**"
-        "https://github.com/${account}/**"
-      ];
+    };
 in
 {
   home.packages = [
@@ -61,17 +52,18 @@ in
         "*.elc"
         ".direnv/"
       ];
-      includes =
-        mkGitHubIdentity {
+      includes = [
+        (mkIdentity {
           account = "gbr-ufs";
           email = "gabriel.santosdesouza@dcomp.ufs.br";
           name = "Gabriel Santos de Souza";
-        }
-        ++ mkGitHubIdentity {
+        })
+        (mkIdentity {
           account = "theviber707";
           email = "341695751+theviber707@users.noreply.github.com";
           name = "The Viber";
-        };
+        })
+      ];
       lfs.enable = true;
       package = pkgs.gitFull;
       settings = {
