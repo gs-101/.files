@@ -60,7 +60,7 @@ in
         })
         (mkIdentity {
           account = "theviber707";
-          email = "341695751+theviber707@users.noreply.github.com";
+          email = "theviber707@proton.me";
           name = "The Viber";
         })
       ];
