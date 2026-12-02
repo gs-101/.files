@@ -9,13 +9,6 @@
     name = "adw-gtk3";
     package = pkgs.adw-gtk3;
   };
-  home = {
-    packages = with pkgs; [
-      evtest
-      gpu-screen-recorder
-      hyprpicker
-    ];
-  };
   qt = {
     enable = true;
     platformTheme.name = "qt6ct";
@@ -42,8 +35,19 @@
     micro.settings.colorscheme = "noctalia";
     noctalia = {
       enable = true;
+      extraPackages = with pkgs; [
+        evtest
+        fzf
+        gpu-screen-recorder
+        jq
+        ncdu
+        slurp
+      ];
       settings = {
-        audio.enable_overdrive = true;
+        audio = {
+          enable_overdrive = true;
+          sound_volume = 1;
+        };
         bar.widgets = {
           auto_hide = true;
           background_opacity = 0;
@@ -63,14 +67,14 @@
             "battery"
             "cat"
           ];
-          layer = "overlay";
+          layer = "auto";
           margin_edge = 5;
           margin_ends = 5;
           radius = 24;
           reserve_space = false;
           start = [
             "workspaces"
-            "media"
+            "now-playing"
           ];
         };
         control_center.shortcuts = [
@@ -137,8 +141,10 @@
               placement_width = 1366;
               rotation = 0;
               settings = {
+                background = false;
+                circle = false;
                 clock_style = "analog";
-                format = "{:%H:%M}";
+                color = "surface";
               };
               type = "clock";
             };
@@ -157,13 +163,7 @@
           "noctalia/screen_recorder" = {
             copy_to_clipboard = true;
             directory = "~/Videos/recordings";
-            hide_inactive = false;
             video_quality = "ultra";
-          };
-          "oldirtty/color_picker" = {
-            hyprpicker-lowercase = true;
-            panel_placement = "attached";
-            swatch-radius = 24;
           };
           "yocraft/web-launcher" = {
             icon_provider = "direct";
@@ -173,9 +173,8 @@
           "noctalia/bongocat"
           "noctalia/screen_recorder"
           "noctalia/kaomoji"
-          "oldirtty/color_picker"
           "nightwatch75/file-search"
-          "cleboost/ssh-launcher"
+          "tranzem/media-lyrics"
         ];
         shell = {
           avatar_path = "~/.face";
@@ -220,7 +219,7 @@
               shortcut = "4";
             }
           ];
-          shadow.alpha = 0.5;
+          shadow.alpha = 1;
           show_location = false;
           telemetry_enabled = true;
           umbriel_audio_provider_enabled = true;
@@ -349,7 +348,7 @@
           directory = "~/Pictures/wallpapers";
         };
         widget = {
-          battery.display_mode = "graphic";
+          battery.hide_when_plugged = true;
           cat = {
             audio_spectrum = true;
             input_devices = [
@@ -366,7 +365,21 @@
             title_scroll = "always";
           };
           notifications.hide_when_no_unread = true;
+          now-playing = {
+            artist_first = true;
+            audio_spectrum = true;
+            hide_when_no_media = true;
+            title_scroll = "always";
+            type = "tranzem/media-lyrics:now-playing";
+          };
           recorder.type = "noctalia/screen_recorder:recorder";
+          taskbar = {
+            group_by_workspace = true;
+            group_single_icon_per_app = true;
+            hide_empty_workspaces = true;
+            prefer_symbolic_icons = true;
+            show_workspace_label = false;
+          };
           volume.actions = {
             scroll_down = "volume-down 1%";
             scroll_up = "volume-up 1%";

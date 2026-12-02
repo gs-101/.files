@@ -21,7 +21,7 @@
       include.optional.files = [ "~/.config/umbriel/noctalia.toml" ];
       input = {
         cursor.hide_when_typing = true;
-        focus.follows_mouse = true;
+        focus.follows_mouse = "sloppy";
         keyboard.options = "ctrl:nocaps";
       };
       layout = {
@@ -46,7 +46,7 @@
         "Mod+Alt+L" = "column-focus-tab-next";
         "Mod+Alt+Left" = "column-focus-tab-previous";
         "Mod+Alt+Right" = "column-focus-tab-next";
-        "Mod+C" = "spawn noctalia msg panel-toggle oldirtty/color_picker:panel";
+        "Mod+C" = "spawn noctalia msg color-pick";
         "Mod+Comma" = "window-consume-left";
         "Mod+Ctrl+F" = {
           action = "window-toggle-maximize";
