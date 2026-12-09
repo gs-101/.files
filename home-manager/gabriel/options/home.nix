@@ -22,6 +22,7 @@
       llm-agents.semble
       llm-agents.pdfvision
       tor-browser
+      waypipe
       wrkflw
       zotero
     ];
