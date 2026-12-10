@@ -16,7 +16,6 @@
     ./options/services/miniflux.nix
     ./options/services/mysql-backup.nix
     ./options/services/postgresql-backup.nix
-    ./options/services/shelfmark.nix
     ./options/services/silverbullet.nix
     ./options/services/vaultwarden.nix
     ./options/services/zipline.nix
