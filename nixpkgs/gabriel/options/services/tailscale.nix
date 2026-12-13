@@ -116,6 +116,10 @@ lib.mkMerge [
         DOMAIN = "git.${domain}";
         ROOT_URL = "https://git.${domain}/";
       };
+      grimmory = {
+        domain = "grimmory.${domain}";
+        environment.ALLOWED_ORIGINS = "https://grimmory.${domain}";
+      };
       miniflux.config.BASE_URL = "https://miniflux.${domain}/";
       tailscale = {
         enable = true;

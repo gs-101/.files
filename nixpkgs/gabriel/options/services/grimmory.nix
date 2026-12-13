@@ -3,7 +3,7 @@
   services.grimmory = {
     enable = true;
     database.passwordFile = config.sops.secrets.grimmory.path;
-    domain = "grimmory.gs-101.dev";
+    environment.DISK_TYPE = "LOCAL";
   };
   sops.secrets.grimmory = { };
 }
