@@ -154,7 +154,6 @@
             "lockscreen-widget-0000000000000001"
           ];
         };
-        notification.layer = "overlay";
         plugin_settings = {
           "nightwatch75/file-search" = {
             panel_open_near_click = false;
